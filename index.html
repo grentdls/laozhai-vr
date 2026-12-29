@@ -5,10 +5,82 @@
 <title>老宅 · The Old House</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%2317100c' d='M0 0h30v30H0z'/%3E%3Cpath fill='%23dfbf84' d='m15 1 11 14-11 14L4 15z'/%3E%3Ccircle cx='15' cy='15' r='6'/%3E%3C/svg%3E">
 <script>if(location.protocol==='file:'&&!window.__packed)location.replace('./老宅.html')</script>
-  <script type="module" crossorigin src="./assets/index-BFqAGahj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/style-BHcS6UWU.css">
+<!-- Critical first paint. This part must work before the game bundle arrives. -->
+<style>body[data-state=loading]{background:#090807;margin:0;overflow:hidden}body[data-state=loading]>:not(#loading){visibility:hidden}#loading{--gold:#d8b37b;--done:0;z-index:1000;text-align:center;color:#e9c792;background:radial-gradient(at 50% 42%,#281b10 0,#15100d 34%,#0b0908 64%,#060606);place-items:center;font:14px Microsoft YaHei,PingFang SC,sans-serif;transition:opacity .7s ease-in-out;display:grid;position:fixed;inset:0;overflow:hidden}#loading:before,#loading:after{content:"";pointer-events:none;position:absolute}#loading:before{opacity:.65;background:repeating-linear-gradient(120deg,#f4c67803 0 1px,#0000 1px 5px);inset:0;-webkit-mask-image:radial-gradient(#000,#0000 77%);mask-image:radial-gradient(#000,#0000 77%)}#loading:after{outline-offset:5px;border:1px solid #c49f6036;outline:1px solid #c49f6014;inset:max(16px,3.4vmin)}#loading.leave{opacity:0;pointer-events:none}#loading .ornate{flex-direction:column;align-items:center;width:min(74vw,360px);display:flex;position:relative}#loading .pocket{width:min(52vw,34vh,264px);color:var(--gold);filter:drop-shadow(0 4px 10px #0008);overflow:visible}#loading .dial{transform-origin:120px 132px;animation:60s steps(60,end) infinite clock-tick}@keyframes clock-tick{0%{transform:rotate(12deg)}to{transform:rotate(372deg)}}#loading .booktitle{color:#f0d7aa;letter-spacing:.28em;text-indent:.28em;margin:2vh 0 1vh;font:700 clamp(35px,6.25vh,67px)/1.28 STSong,Songti SC,SimSun,serif}#loading .imprint{letter-spacing:.4em;text-indent:.4em;color:#d2ae78;font:clamp(10px,1.5vh,15px) Georgia,serif}#loading .meter{background:#bb95634a;width:100%;height:2px;margin:7vh auto 19px;position:relative}#loading .meter i{width:calc(var(--done)*1%);background:linear-gradient(90deg,#a8783f,#fbe2ac);height:100%;transition:width .22s ease-out;display:block;position:relative;box-shadow:0 0 8px #e4ae5038}#loading .meter i:after{content:"";background:#ffe5b2;width:6px;height:6px;position:absolute;top:-2px;right:-3px;transform:rotate(45deg);box-shadow:0 0 12px 1px #ffaa49a1}#loading .readout{color:#d2b38b;letter-spacing:.18em;justify-content:space-between;align-items:center;width:100%;font-size:clamp(12px,1.65vh,15px);display:flex}#loading output{letter-spacing:.08em;color:#e9c999;font:16px Georgia,serif}#loading .flecks{pointer-events:none;position:absolute;inset:0;overflow:hidden}#loading .flecks i{background:#f6ce87;border-radius:50%;width:2px;height:2px;animation:11s linear infinite lift-dust;position:absolute;box-shadow:0 0 7px 1px #efab5066}@keyframes lift-dust{0%,to{opacity:0}45%{opacity:.64}to{transform:translate(24px,-22vh)}}#loading .corners{color:#cfa56a99;pointer-events:none;position:absolute;inset:max(16px,3.4vmin)}#loading .corners svg{width:clamp(42px,8vmin,94px);position:absolute}#loading .corners svg:first-child{top:0;left:0}#loading .corners svg:nth-child(2){top:0;right:0;transform:rotate(90deg)}#loading .corners svg:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}#loading .corners svg:nth-child(4){bottom:0;left:0;transform:rotate(270deg)}#loading .retry{color:#ffe2af;cursor:pointer;font:inherit;letter-spacing:.18em;background:#422a17;border:1px solid #c49f60;margin-top:18px;padding:9px 22px}#loading[data-error] .meter,#loading[data-error] output{display:none}#loading[data-error] .readout{letter-spacing:.05em;justify-content:center;margin-top:4vh;line-height:1.7}@media (height<=460px){#loading .pocket{width:32vh}#loading .meter{margin:5vh auto 12px}#loading .booktitle{font-size:8.5vh}}@media (prefers-reduced-motion:reduce){#loading,#loading *{transition:none!important;animation:none!important}}</style>
+<script>
+// Keep retry accessible even when a module or its stylesheet cannot load.
+window.failOpening=function(message){
+ const fail=function(){
+  const loader=document.getElementById('loading')
+  if(!loader||loader.hasAttribute('data-error'))return
+  loader.setAttribute('data-error','')
+  document.getElementById('loadText').textContent=message
+  document.getElementById('loadRetry').hidden=false
+ }
+ if(document.getElementById('loadRetry'))fail()
+ else document.addEventListener('DOMContentLoaded',fail,{once:true})
+}
+window.addEventListener('error',function(e){
+ if(e.target instanceof HTMLScriptElement||e.target instanceof HTMLLinkElement&&e.target.rel==='stylesheet')
+  window.failOpening('游戏文件加载失败，请检查网络后重试。')
+},true)
+</script>
+  <script type="module" crossorigin src="./assets/index-DK6wrIWg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-JJDT9Vvs.css">
 </head>
-<body data-state="title">
+<body data-state="loading">
+<div id="loading" aria-label="游戏加载">
+ <div class="corners" aria-hidden="true">
+  <svg viewBox="0 0 80 80"><path id="filigree" fill="none" stroke="currentColor" d="M0 79V31L8 23V8H23L31 0H79M0 47L15 32V15H32L47 0M0 4L4 0 8 4 4 8ZM0 18L18 0M9 36L19 26 26 19 36 9M19 19L26 22 22 26Z"/></svg>
+  <svg viewBox="0 0 80 80"><use href="#filigree"/></svg><svg viewBox="0 0 80 80"><use href="#filigree"/></svg><svg viewBox="0 0 80 80"><use href="#filigree"/></svg>
+ </div>
+ <div class="flecks" aria-hidden="true"></div>
+ <div class="ornate">
+  <svg class="pocket" viewBox="0 0 240 244" aria-hidden="true" fill="none" stroke="currentColor">
+   <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2=".85" y2="1">
+     <stop stop-color="#86532c"/><stop offset=".26" stop-color="#ffe5a5"/><stop offset=".52" stop-color="#ad7443"/><stop offset=".83" stop-color="#f8d692"/><stop offset="1" stop-color="#825634"/>
+    </linearGradient>
+    <radialGradient id="ivory"><stop stop-color="#3b291a"/><stop offset=".72" stop-color="#21170f"/><stop offset="1" stop-color="#0f0b09"/></radialGradient>
+   </defs>
+   <g stroke="url(#brass)"><ellipse cx="120" cy="17" rx="16" ry="14" stroke-width="3"/><ellipse cx="120" cy="17" rx="13" ry="11"/>
+    <rect x="110" y="21" width="20" height="9" rx="3" fill="#563921"/><path d="M113 22v7m3-7v7m3-7v7m3-7v7m3-7v7m3-7v7M111 30h18l5 6h-28Z"/>
+    <circle cx="120" cy="132" r="100" fill="url(#ivory)" stroke-width="3.7"/>
+    <circle cx="120" cy="132" r="95" stroke-width="2.7" stroke-dasharray="1 2.31"/>
+    <circle cx="120" cy="132" r="91.5"/><circle cx="120" cy="132" r="89" stroke-width="1.7"/>
+   </g>
+   <circle cx="120" cy="132" r="83" pathLength="60" stroke-width="4" stroke-dasharray=".105 .895"/>
+   <circle cx="120" cy="132" r="81" pathLength="12" stroke-width="8" stroke-dasharray=".035 .965"/>
+   <g fill="#efd098" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-size="14">
+    <text x="120" y="69">XII</text><text x="153" y="78">I</text><text x="178" y="103">II</text><text x="187" y="137">III</text>
+    <text x="178" y="170">IV</text><text x="153" y="195">V</text><text x="120" y="204">VI</text><text x="87" y="195">VII</text>
+    <text x="62" y="170">VIII</text><text x="53" y="137">IX</text><text x="62" y="103">X</text><text x="87" y="78">XI</text>
+    <text x="121" y="161" font-size="9" letter-spacing="2">1925</text>
+   </g>
+   <g opacity=".53" stroke-width=".65"><circle cx="120" cy="132" r="54"/><circle cx="120" cy="132" r="51.5"/>
+    <path d="M96 98h15l9-5 9 5h15m-34 0 10 5 10-5M100 166h40m-24 4 4 4 4-4"/></g>
+   <g fill="#ebcc92"><path d="M119 138L118 109 116 100 120 83 124 100 122 109 121 138Z" transform="rotate(-62 120 132)"/>
+    <path d="M119 142V90L117 80 120 57 123 80 121 90V142Z" transform="rotate(55 120 132)"/></g>
+   <g class="dial" stroke="#df9956"><path d="M120 54v99"/><circle cx="120" cy="150" r="3"/></g>
+   <circle cx="120" cy="132" r="4.5" fill="#342013"/><circle cx="120" cy="132" r="1.5" fill="#ffe7ae"/>
+  </svg>
+  <div class="booktitle">老宅</div>
+  <div class="imprint">THE OLD HOUSE</div>
+  <div class="meter" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <div class="readout"><span id="loadText" role="status">正在加载游戏</span><output aria-live="off">0%</output></div>
+  <button id="loadRetry" class="retry" onclick="location.reload()" hidden>重新加载</button>
+ </div>
+</div>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const dust=document.querySelector('#loading .flecks')
+ for(let i=0;i<46;i++){
+  const s=document.createElement('i')
+  s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*120+'%;animation-delay:-'+Math.random()*11+'s'
+  dust.appendChild(s)
+ }
+}
+</script>
 <svg class="library" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.8 8.7a4.5 4.5 0 0 1 0 6.6M18.4 5.9a8 8 0 0 1 0 12.2"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
@@ -22,7 +94,7 @@
 <symbol id="i-vr" viewBox="0 0 24 24"><path d="M2 7q0-2 2-2h16q2 0 2 2v10q0 2-2 2h-4l-4-4-4 4H4q-2 0-2-2z"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/></symbol>
 </defs></svg>
 <canvas id="world"></canvas>
-<div id="cover" class="fill">
+<div id="cover" class="fill" hidden>
  <div class="art"><i></i><i></i><i></i><i></i></div><div class="shade fill"></div><canvas id="motes"></canvas>
  <main>
   <svg id="crest" viewBox="0 0 300 76" fill="none" stroke="currentColor" stroke-width="1.15">
@@ -58,7 +130,7 @@
 <div id="dialog" hidden><small></small><p></p></div>
 <div id="spell"></div>
 <div id="chapter" hidden><small>博 蒙 特 庄 园</small><h2>会客厅</h2></div>
-<div id="toolbar">
+<div id="toolbar" hidden>
  <button id="journal" title="调查手记 (J)" hidden><svg><use href="#i-book"/></svg></button>
  <button id="audio" title="开关声音 (M)"><svg><use href="#i-audio"/></svg></button>
  <button id="settings" title="游戏设置"><svg><use href="#i-gear"/></svg></button>
